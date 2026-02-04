@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Srujie 💖</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* --- RESET & BODY --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: #FDFcf0; /* Creamy Milk Color */
+            font-family: 'Fredoka', sans-serif;
+            overflow: hidden; /* Prevents scrolling */
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* --- FLOATING BUBBLES CONTAINER --- */
+        #bubble-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Let clicks pass through to buttons */
+            z-index: 1;
+        }
+
+        .chat-bubble {
+            position: absolute;
+            bottom: -100px;
+            background: white;
+            padding: 10px 18px;
+            border-radius: 20px;
+            box-shadow: 2px 4px 10px rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+            color: #888;
+            opacity: 0.8;
+            animation: floatUp linear forwards;
+            white-space: nowrap;
+        }
+
+        /* Makes them look like iPhone received messages */
+        .chat-bubble::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: -7px;
+            height: 20px;
+            width: 20px;
+            background: white;
+            border-bottom-right-radius: 15px;
+            z-index: -1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            10% { opacity: 0.9; }
+            100% { transform: translateY(-110vh) scale(1); opacity: 0; }
+        }
+
+        /* --- MAIN CARD CONTENT --- */
+        .card {
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            padding: 2rem;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(230, 200, 200, 0.3);
+            max-width: 90%;
+            width: 350px;
+            border: 2px solid #fff;
+        }
+
+        h1 {
+            color: #FF8FAB;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            color: #A2D2FF;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            position: relative; /* Important for absolute positioning the No button */
+            height: 60px; /* Pre-allocate space */
+        }
+
+        button {
+            font-family: 'Fredoka', sans-serif;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .yes-btn {
+            background-color: #B5EAD7; /* Pastel Mint */
+            color: #555;
+            font-weight: bold;
+        }
+
+        .no-btn {
+            background-color: #FFB7B2; /* Pastel Red */
+            color: white;
+            position: absolute; /* Allows it to fly freely */
+        }
+
+        /* --- MOBILE TWEAKS --- */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .chat-bubble { font-size: 0.8rem; padding: 8px 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bubble-container"></div>
+
+    <div class="card" id="mainCard">
+        <h1>Hey Srujie (cutie) 🌸</h1>
+        <p class="subtitle">Srujana Yalamanchili,<br>will you be my Valentine?</p>
+        
+        <div class="btn-container">
+            <button class="yes-btn" onclick="sayYes()">YES</button>
+            <button class="no-btn" id="noBtn">NO</button>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const floatingWords = ["mishi mishi", "piña", "cutie patootie", "farty face", "🥺", "💖", "mishi mishi"];
+        
+        // --- FLOATING BUBBLE LOGIC ---
+        function createBubble() {
+            const container = document.getElementById('bubble-container');
+            const bubble = document.createElement('div');
+            bubble.classList.add('chat-bubble');
+            
+            // Pick a random word
+            bubble.innerText = floatingWords[Math.floor(Math.random() * floatingWords.length)];
+            
+            // Randomize position (left 0 to 90vw)
+            bubble.style.left = Math.random() * 90 + 'vw';
+            
+            // Randomize size slightly
+            const size = 0.8 + Math.random() * 0.5;
+            bubble.style.transform = `scale(${size})`;
+
+            // Randomize animation speed (4s to 10s)
+            bubble.style.animationDuration = (4 + Math.random() * 6) + 's';
+
+            container.appendChild(bubble);
+
+            // Clean up DOM after animation ends
+            setTimeout(() => {
+                bubble.remove();
+            }, 10000);
+        }
+
+        // Create a bubble every 600ms
+        setInterval(createBubble, 600);
+
+
+        // --- RUNAWAY NO BUTTON LOGIC ---
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.querySelector('.yes-btn');
+
+        // Function to move the button
+        function moveButton() {
+            // Get screen dimensions
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            // Apply new position using Fixed to break out of the flex container
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Trigger on Mouseover (Desktop) and Touchstart (Mobile)
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Prevent clicking
+            moveButton();
+        });
+
+
+        // --- SUCCESS LOGIC ---
+        function sayYes() {
+            // 1. Change the text
+            const card = document.getElementById('mainCard');
+            card.innerHTML = `
+                <h1 style="font-size:3rem;">YAY!! 🥳</h1>
+                <p class="subtitle" style="color:#555">See you on the 14th, my cutie patootie!</p>
+                <p style="font-size: 3rem;">💖🍫💐</p>
+            `;
+
+            // 2. Launch Confetti (Blast from both sides)
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#B5EAD7', '#FFB7B2', '#FFDAC1']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#B5EAD7', '#FFB7B2', '#FFDAC1']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
